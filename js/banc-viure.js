@@ -69,7 +69,7 @@
         } },
 
       { id: 'PRE', titol: 'Quadra el pressupost', sabers: 'Saldo, superàvit, dèficit i pes de l\'habitatge',
-        recorda: '<b>Saldo = ingressos − despeses.</b> Positiu: superàvit. Negatiu: dèficit. Es recomana que l\'habitatge (lloguer i subministraments) no passi del <b>30–35 %</b> del sou.',
+        recorda: '<b>Saldo = ingressos − despeses.</b> Positiu: superàvit. Negatiu: dèficit. Es recomana que l\'habitatge (lloguer i subministraments) no passi del <b>30 %</b> del sou.',
         gen: function (r, ctx) {
           var net = CE.int(r, 1100, 1900, 50), llo = CE.int(r, 300, 750, 25), sub = CE.int(r, 40, 100, 5), men = CE.int(r, 200, 400, 10), tr = CE.pick(r, [0, 25, 40, 200]), oci = CE.int(r, 40, 250, 10);
           var tot = llo + sub + men + tr + oci, sal = net - tot, hab = llo + sub, pct = Math.round(hab / net * 100);
@@ -80,7 +80,7 @@
               { q: 'Quin és el <b>saldo</b> del mes? Si és negatiu, posa el signe menys.', type: 'num', ans: sal, unit: '€', hint: 'Ingressos − despeses.', line: 'Saldo = ' + f(net) + ' − ' + f(tot) + ' = ' + eur(sal) },
               { q: 'Llavors, té…', type: 'choice', opts: ['Superàvit', 'Dèficit'], ans: sal >= 0 ? 0 : 1, hint: 'Mira el signe del saldo.', line: sal >= 0 ? 'Saldo positiu → superàvit' : 'Saldo negatiu → dèficit' },
               { q: 'Quin <b>percentatge del sou</b> se li va en habitatge (lloguer + llum i aigua)? Arrodoneix a les unitats.', type: 'num', ans: pct, tol: 0.6, unit: '%', hint: '(lloguer + llum i aigua) ÷ salari net × 100.', line: 'Habitatge = ' + f(hab) + ' ÷ ' + f(net) + ' × 100 ≈ ' + pct + ' %' },
-              { q: 'Compleix la recomanació de no passar del 35 %?', type: 'choice', opts: ['Sí', 'No'], ans: pct <= 35 ? 0 : 1, hint: 'Compara el percentatge amb 35.', line: pct + ' % ' + (pct <= 35 ? '≤' : '>') + ' 35 % → ' + (pct <= 35 ? 'la compleix' : 'no la compleix') }
+              { q: 'Compleix la recomanació de no passar del 30 %?', type: 'choice', opts: ['Sí', 'No'], ans: pct <= 30 ? 0 : 1, hint: 'Compara el percentatge amb 30.', line: pct + ' % ' + (pct <= 30 ? '≤' : '>') + ' 30 % → ' + (pct <= 30 ? 'la compleix' : 'no la compleix') }
             ] };
         } },
 
@@ -146,7 +146,7 @@
             ['ter', 'Pagar a terminis sempre surt més barat que pagar al comptat.', ['A terminis normalment pagues més, per interessos o comissions.', 'A terminis no es paga res.', 'Al comptat sempre és més car.']],
             ['reg', "Amb la regla 50/30/20, el 50 % del sou va a l'estalvi.", ["El 50 % va a necessitats; l'estalvi és el 20 %.", "El 50 % va a desitjos.", "L'estalvi és el 30 %."]]
           ];
-          var ok = [['irpf', "L'IRPF és un avançament de l'impost sobre la renda."], ['deu', "Un fons d'emergència serveix per pagar imprevistos sense endeutar-se."], ['fix', "L'oci és una despesa variable."], ['pre', "Es recomana que l'habitatge no passi del 35 % del sou."], ['nom', "Del salari brut es descompten la Seguretat Social i l'IRPF."], ['nec', 'Al pressupost, primer es cobreixen les necessitats.'], ['reg', "Amb la regla 50/30/20, el 20 % del sou net va a l'estalvi."]];
+          var ok = [['irpf', "L'IRPF és un avançament de l'impost sobre la renda."], ['deu', "Un fons d'emergència serveix per pagar imprevistos sense endeutar-se."], ['fix', "L'oci és una despesa variable."], ['pre', "Es recomana que l'habitatge no passi del 30 % del sou."], ['nom', "Del salari brut es descompten la Seguretat Social i l'IRPF."], ['nec', 'Al pressupost, primer es cobreixen les necessitats.'], ['reg', "Amb la regla 50/30/20, el 20 % del sou net va a l'estalvi."]];
           var b = CE.pick(r, bugs), oks = CE.shuffle(r, ok.filter(function (o) { return o[0] !== b[0]; })).slice(0, 2);
           var lines = CE.shuffle(r, [[b[1], true], [oks[0][1], false], [oks[1][1], false]]);
           var wrong = lines.findIndex(function (l) { return l[1]; });

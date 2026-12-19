@@ -8,7 +8,9 @@
     { id: 'N1', num: 1, titol: 'El problema', tema: 'Fase 1 · U1', fita: 'Fita 1 · 13/10', aval: 1 },
     { id: 'N2', num: 2, titol: 'El mercat', tema: 'Fase 2 · U2', fita: 'Fita 2 · 10/11', aval: 1 },
     { id: 'N3', num: 3, titol: 'El pla', tema: 'Fase 3 · U3', fita: 'Dossier 27/11 · Pitch 01/12', aval: 1 },
-    { id: 'N4', num: 4, titol: 'Quant costa viure pel teu compte?', tema: 'Necessitats, nòmina, pressupost i imprevistos', fita: 'Projecte · des del 8/01', aval: 2 }
+    { id: 'N4', num: 4, titol: 'Els meus diners, ara', tema: 'Fase 1 · U4', fita: 'Presentació · 19/01', aval: 2, boss: 'La setmana dels meus diners' },
+    { id: 'N5', num: 5, titol: 'La primera feina', tema: 'Fase 2 · U5', fita: 'Fita 4 · 5/02', aval: 2, boss: 'El primer sou' },
+    { id: 'N6', num: 6, titol: 'Pel meu compte', tema: 'Fase 3 · U6', fita: 'Fita 5 · 23/02 · Pla de vida · 11/03', aval: 2, boss: 'El primer mes pel teu compte' }
   ];
   // 2a avaluació tancada fins que comenci el projecte (posa-ho a true el 8/01)
   var MOSTRA_AVAL2 = false;
@@ -58,7 +60,7 @@
     var p = PLA.filter(function (x) { return x.id === id; })[0];
     return !p || !!OBERTES[p.aval];
   }
-  function bossNom(nv) { return avalNivell(nv.id) === 2 ? 'El primer mes pel teu compte' : 'Assemblea final'; }
+  function bossNom(nv) { var p = PLA.filter(function (x) { return x.id === nv.id; })[0]; return (p && p.boss) || 'Assemblea final'; }
   function avalNivell(id) { var p = PLA.filter(function (x) { return x.id === id; })[0]; return p ? p.aval : 1; }
   function maxXP(nv, mi) { // XP màxim d'una missió (10 per pas)
     var r = CE.rng('max'); return nv.missions[mi].gen(r, { coop: '' }).steps.length * 10;
@@ -282,7 +284,7 @@
         '<div class="tile"><small>Gasto ' + (c.usaReal ? '(real)' : '(el que em pensava)') + '</small><b>' + eurV(c.gasto) + '</b></div>' +
         '<div class="tile"><small>Em queda</small><b>' + eurV(c.saldo) + '</b>' + estat(c.saldo) + '</div>' +
         (c.usaReal ? '<div class="tile"><small>Em pensava que em quedaria</small><b>' + eurV(c.saldoTe) + '</b></div>' : '');
-      document.getElementById('vMeters').innerHTML = c.net ? meter('Habitatge (lloguer i subministraments)', c.pHab, 35, true) + meter('Necessitats', c.pN, 50, true) + meter('Desitjos', c.pD, 30, true) + meter('Estalvi', c.pE, 20, false) : '';
+      document.getElementById('vMeters').innerHTML = c.net ? meter('Habitatge (lloguer i subministraments)', c.pHab, 30, true) + meter('Necessitats', c.pN, 50, true) + meter('Desitjos', c.pD, 30, true) + meter('Estalvi', c.pE, 20, false) : '';
       document.getElementById('iList').innerHTML = v.imp.map(function (x, i) { return '<li><span>' + esc(x[0]) + '</span><b>' + (x[1] > 0 ? '+' : '') + eurV(x[1]) + '</b><button class="ghost del" data-del="' + i + '" aria-label="Treu">✕</button></li>'; }).join('');
       document.getElementById('iTiles').innerHTML = (v.imp.length ? '<div class="tile"><small>Aquest mes, després dels imprevistos</small><b>' + eurV(c.despresImp) + '</b>' + estat(c.despresImp) + '</div>' : '') +
         '<div class="tile"><small>Fons d\'emergència (3 mesos de necessitats)</small><b>' + (c.fons ? eurV(c.fons) : '—') + '</b><span class="st-muted">' + (c.mesosFons ? 'Hi arribes en ' + c.mesosFons + ' mesos estalviant el que et queda' : c.fons ? 'Amb dèficit no pots estalviar: retalla abans' : 'Omple el pressupost') + '</span></div>';

@@ -21,7 +21,7 @@ Al mapa de la 2a avaluació hi ha un resum (tinc · gasto · em queda) i el bot�
 
 - **Ingressos:** el sou brut surt de la carta de vida (es pot canviar pel de l'oferta real de la Fita 4) i l'app calcula SS, IRPF (taula simplificada del quadern) i net.
 - **Pressupost:** set partides amb dues columnes, «el que em pensava» (V9.4) i «real» (Fita 5), i la diferència.
-- **Com quedo?:** saldo (superàvit o dèficit) i barres d'habitatge (35 %) i regla 50/30/20.
+- **Com quedo?:** saldo (superàvit o dèficit) i barres d'habitatge (30 %) i regla 50/30/20.
 - **Imprevistos:** les cartes de La vida en daus o d'altres; saldo després dels imprevistos i fons d'emergència (3 mesos de necessitats).
 
 Tot es guarda al navegador i surt a l'informe. Les missions continuen fent servir dades inventades (números nous a cada partida).
@@ -33,9 +33,11 @@ Tot es guarda al navegador i surt a l'informe. Les missions continuen fent servi
 | 1 · El problema | Fase 1 · U1 | Fita 1 · 13/10 | Escassetat o repartiment · Cost d'oportunitat · Costos irrecuperables · Pensar al marge i incentius · Positiu/normatiu i micro/macro · Què, com i per a qui · Factors de producció · Economies plurals, drets i deures · Dades amb font · Caça l'error · BOSS |
 | 2 · El mercat | Fase 2 · U2 | Fita 2 · 10/11 | Productivitat i divisió del treball · Recursos i sostenibilitat · Lleis del mercat · Llegeix la taula · Troba l'equilibri · Desplaçaments · Flux circular · De l'enquesta a la demanda · Caça l'error · BOSS |
 | 3 · El pla | Fase 3 · U3 | Dossier 27/11 · Pitch 01/12 | Costos fixos i variables · Benefici · Punt mort · Tres escenaris · Formes jurídiques · Un soci, un vot · Principis cooperatius · Elements de l'empresa i organigrama · RSC i rentat verd · Caça l'error · BOSS |
-| 4 · Quant costa viure pel teu compte? | 2a avaluació · U4 | Projecte · des del 8/01 | Necessitat o desig? · Llegeix la nòmina · Les paraules de la nòmina · Fixes o variables? · Quadra el pressupost · La regla 50/30/20 · Imprevistos i deute · Al comptat o a terminis? · Caça l'error · BOSS |
+| 4 · Els meus diners, ara | 2a avaluació · Fase 1 · U4 | Presentació · 19/01 | Necessitat o desig? · Els meus diners d'ara · Qui decideix per mi? · Puja i baixa · On poso els meus diners? · Les assegurances · Simple o compost? · Dèbit, crèdit o Bizum? · Caça l'error · BOSS «La setmana dels meus diners» |
+| 5 · La primera feina | 2a avaluació · Fase 2 · U5 | Fita 4 · 5/02 | Qui treballa? · Els meus drets amb 16 o 17 anys · La meva primera nòmina · Les paraules de la nòmina · Llegeix la nòmina · Treu l'IVA · On van els meus impostos? · En negre o amb factura? · Caça l'error · BOSS «El primer sou» |
+| 6 · Pel meu compte | 2a avaluació · Fase 3 · U6 | Fita 5 · 23/02 · Pla de vida · 11/03 | Puc viure sol/a? · El contracte de lloguer · Fixes o variables? · Quadra el pressupost · La regla 50/30/20 · Imprevistos i deute · Al comptat o a terminis? · La inflació · Caça l'error · BOSS «El primer mes pel teu compte» |
 
-El nivell 4 està tancat per a l'alumnat fins que posis `var MOSTRA_AVAL2 = true;` a `js/app.js` (el 8/01). El BOSS d'aquest nivell es diu «El primer mes pel teu compte». Amb `?docent` ja es pot provar.
+Els nivells 4, 5 i 6 (un per fase de la 2a avaluació) estan tancats per a l'alumnat fins que posis `var MOSTRA_AVAL2 = true;` a `js/app.js` (el 8/01). Les missions noves són a `js/banc-viure2.js`. Amb `?docent` ja es poden provar. Per obrir totes les fases d'un nivell ja treballat a classe, afegeix-lo a `ENTRENAMENT` (per exemple, `['N4']`).
 
 ## Estudi (teoria)
 
@@ -69,7 +71,7 @@ xuleta-prova.html     la prova en una pantalla (fites 1 i 2, Part 1 de la prova)
 css/estil.css         estil de l'app
 css/estudi.css        estil de l'estudi (i de la versió impresa)
 js/util.js            utilitats: atzar amb llavor, format, productes per ruta
-js/banc-*.js          banc de missions (cada missió és un generador pas a pas; banc-viure.js = 2a avaluació)
+js/banc-*.js          banc de missions (cada missió és un generador pas a pas; banc-viure.js i banc-viure2.js = 2a avaluació)
 js/fases.js           quines missions formen cada nivell i en quin ordre
 js/app.js             motor: carnet, mapa, passos, XP, rangs, diari i informe
 *.html                jocs i eines de classe
