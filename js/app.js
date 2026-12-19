@@ -12,8 +12,8 @@
     { id: 'N5', num: 5, titol: 'La primera feina', tema: 'Fase 2 · U5', fita: 'Fita 4 · 5/02', aval: 2, boss: 'El primer sou' },
     { id: 'N6', num: 6, titol: 'Pel meu compte', tema: 'Fase 3 · U6', fita: 'Fita 5 · 23/02 · Pla de vida · 11/03', aval: 2, boss: 'El primer mes pel teu compte' }
   ];
-  // 2a avaluació tancada fins que comenci el projecte (posa-ho a true el 8/01)
-  var MOSTRA_AVAL2 = false;
+  // 2a avaluació oberta des del 19/12/2026 (posa-ho a false per amagar-la)
+  var MOSTRA_AVAL2 = true;
   var MOSTRA_AVAL3 = false;
   var OBERTES = { 1: true, 2: MOSTRA_AVAL2, 3: MOSTRA_AVAL3 };
   var AVALS = {
